@@ -1,0 +1,141 @@
+@font-face {
+	font-family: 'icomoon';
+	src: url(data:application/x-font-ttf;charset=utf-8;base64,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) format('truetype'),
+		 url(data:application/font-woff;charset=utf-8;base64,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) format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+	font-family: 'icomoon';
+	speak: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+
+	/* Better Font Rendering =========== */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.icon-move:before {
+	content: "\e604";
+}
+.icon-menu:before {
+	content: "\e600";
+}
+.icon-search:before {
+	content: "\e601";
+}
+.icon-close:before {
+	content: "\e602";
+}
+.icon-television:before {
+	content: "\e603";
+}
+
+/* tablet */
+@media only screen and (max-width : 990px) {
+	#Header { padding: 10px; width: auto;}
+	#Header a img { height: 50px;width: auto; }
+	#RightBanner { display: none; }
+	#TopBanner { display: block;visibility:visible; text-align: center;background: #E9EAEB; padding: 10px 0; margin-top: 90px; }
+	body.noMobileFixed #TopBanner { position: relative;bottom: auto; }
+	#TopBanner_inner { width: 728px; margin-top: 130px; clear: both; margin: 0 auto; text-align: center; }
+	#Contents { padding-right: 0px; }
+	#Header form { float: right; margin-top: 10px; margin-right: 20px; }
+	#Main { width: 100%; max-width: 806px; margin: 10px auto 0 auto; }
+	#Footer {padding-bottom: 0px; width: auto;}
+	div.Question { display: none; }
+}
+
+/* hide left menu */
+@media only screen and (max-width : 830px) {
+	#Menu { display: none; position: fixed; overflow-y: auto; background: rgba(0,0,0,.5);left:0;right:0;bottom:0;top:72px;z-index:40; width: auto; height: auto; padding-bottom: 30px;}
+	body.noMobileFixed #Menu { position: absolute; bottom: auto;  }
+	#Menu.active { display: block; }
+	#MenuContainer {min-height: 594px;}
+	#MenuContainer, #SetStationOrderLinksContainer, #SeeAllChannels, #MenuContainer, #SetStationOrderLinksContainer, #SeeAllMovies {background-color: #E9EAEB;}
+	#Menu ul { width: auto; padding-bottom: 20px; }
+	#Menu ul li { clear: both; padding-top: 10px; }
+	#Menu ul li:nth-child(1) { padding-top: 0px; }
+	#Menu ul li ul li { width: 25%; float: left; clear: none; border: 0px;height: 32px;margin-top: 0px;padding-top:0px;}
+	#Menu ul li ul li a { display: block; padding-top: 3px; float: none; border-left: 0px; line-height: 22px; height: 27px;border-right: 1px dashed #acacac; border-bottom: 1px dashed #acacac;}
+	.MenuLink { padding: 0px; }
+	#Menu ul li ul li a.MenuLink span { margin-top: 0px !important; }
+	#Menu ul li ul li a.MenuLink span#MenuItemSelectedImg { margin: 5px 5px 0px 0px !important; }
+	#Menu li.MenuItemFirst { padding-top: 0px; }
+	#Menu #MenuContainer ul li img.StationLogoSmall { margin-top: 1px; }
+	#SetStationOrderLinksContainer { clear: both; padding-bottom: 6px;box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.5); width: 100%; }
+	#SeeAllChannels { padding-bottom: 10px; padding-top: 2px; width: 100%; }
+	#SeeAllChannelsMobile, #AllChannelsList { display:block; }
+	#AllChannelsList { clear: both; }
+	#Footer span #FooterFacebookLink, #Footer span #FooterTwitterLink {display: none;}
+	#Main { width: auto; max-width: none; margin: 10px 10px 0; }
+	#Contents { float: none; width: auto; }
+	#mobile-menu { float: right; display: inline-block;background-color: #EC4522;color: #fff;font-size: 16px; font-weight: bold;height:31px;border-radius: 8px;padding: 0 10px;line-height:31px;text-decoration: none;margin-top:10px}
+	#mobile-menu .icon-close { display: none; }
+	#mobile-menu.active  { background-color: #828c95}
+	#mobile-menu.active .icon-television { display: none; }
+	#mobile-menu.active .icon-close { display:inline }
+	#Header form { width: 230px; border-radius: 8px; padding-left: 15px; padding-right: 15px; margin-right: 10px; }
+	#txtSearch { width: 150px; }
+	#StationDays { white-space: nowrap; overflow:hidden; }
+	#Contents #StationDays a,#Contents #StationDays a.StationDayFirst { width: 14.1%; overflow: hidden; }
+	#SetStationOrderContainer { width: auto; overflow:scroll; -webkit-overflow-scrolling:touch;}
+	#SortableList li { width: 179px; float: left; border: 1px dashed #acacac; margin: 3px;}
+	#MenuContainer { min-height: initial; overflow: auto; }
+}
+
+/* hide 728 ad, show 300 ad -> this is probably not in use anymore */
+@media only screen and (max-width : 727px) {
+	#TopBanner { display: none; }
+	#Footer {padding-bottom: 0px; width: auto;}
+	#Contents #MiddleBanner, #MiddleBanner { width: 300px; display: block; margin-left: auto; margin-right: auto; margin-top: 10px; margin-bottom: 8px; padding: 0; background: transparent; }
+	#Main { margin: 90px 10px 0; }
+}
+
+/* hide search */
+@media only screen and (max-width : 640px) {
+	#Header form {float: none;display:none; margin: 0 auto; }
+	#Header form.active {display: block; }
+	#mobile-search { background-image: url("/sys/sprites_v8.png"); background-position: 0 -10px; display: block; float:right;height:31px;padding: 0 8px; color: #fff;text-decoration: none; font-size: 20px; line-height: 31px; text-align: center;margin-top: 10px;margin-right:10px;border-radius:8px; }
+	#mobile-search.active  { background: #828c95}
+	#mobile-search .icon-close { display: none; }
+	#mobile-search.active .icon-close { display: inline; }
+	#mobile-search.active .icon-search { display: none; }
+	#Contents div.MovieDetailsDesc, #Contents div.MovieDetailsImage { width: 100%; min-height: initial; margin-top: 10px; }
+	#Contents .ProgramImage { text-align: left; }
+	#Contents .ProgramImage img { margin-top: 10px; }
+	#Contents .ProgramImageBig { text-align: left; }
+	#Contents .ProgramText { width: 100%; }
+	#Contents div.ProgramText span#LeftText { min-height: initial; }
+	#Contents div.MovieDetailsDesc p, #Contents div.MovieDetailsDesc h2 { padding-left: 0px; }
+	span.SocialShare, #Contents div.MovieDetailsDesc span.SocialShare { width: 100%; margin-bottom: 10px; text-align: left; }
+	#Contents div#bestMovieIndexLeft { width: 280px; padding-right: 5px; }
+}
+
+/* mobile landscape */
+@media only screen and (max-width : 480px) {
+	#Header { padding: 5px 10px; }
+	#Header a img { height: 35px; }
+	#Main { margin: 55px 10px 0; }
+	#Menu { top: 47px; }
+	#Menu ul li ul li { width: 33.33%; }
+	#mobile-menu, #mobile-search { margin-top: 3px; }
+	#Footer { text-align: center;height: auto; padding-bottom: 15px; line-height: 16px; }
+	#Footer span { display: block; float: none; padding: 5px; text-align: center }
+	#Footer span em, #Footer span a { float: none }
+	#Footer div { display: none }
+	#StationDays { display: none; }
+	#mobileStationPicker { display: block; }
+	#mobileStationPicker select { width: 100%; margin: 10px 0px; font-size: 16px; background-color: #56636e; color: #fff; border: 1px solid #56636e; }
+}
+
+/* mobile portrait */
+@media only screen and (max-width : 400px) {
+	#mobile-menu .menu-title { display: none; }
+	#Menu ul li ul li { width: 50%; }
+}

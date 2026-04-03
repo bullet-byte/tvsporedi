@@ -1,0 +1,117 @@
+@import common.sass
+
+h1
+	background-color: $colorLightSilver
+	color: white
+	font-size: 16px
+	font-weight: normal
+	line-height: 30px
+	padding-left: 14px
+	margin-bottom: 10px
+	
+strong
+	font-size: 14px
+
+p
+	margin-top: 5px
+	line-height: 15px
+
+#Contents div
+	background-color: white
+	padding: 10px
+
+// movie page
+#Contents	
+	div.MovieWrapper
+		overflow: auto
+	div.MovieDetailsDesc, div.MovieDetailsImage
+		padding: 0
+		float: left
+		width: 50%
+		min-height: 500px
+		color: $colorDarkSilver		
+	div.MovieDetailsDesc
+		span.Intro
+			font-size: 16px
+			margin-bottom: 10px
+		span.Intro:before
+			content: open-quote
+		span.Intro:after
+			content: close-quote
+		p, h2
+			font-size: 13px
+			line-height: 20px
+			color: $colorDarkSilver
+			margin-top: 0px
+			padding-left: 10px
+		h2
+			color: $colorDarkGreen
+		p
+			margin-bottom: 20px
+		span.OnAir
+			font-size: 16px
+			font-weight: bold
+		span.SocialShare
+			display: block
+			float: right
+			width: 100%
+			text-align: right
+			padding: 0
+			margin-bottom: 38px
+			.facebook-share-button, .twitter-share-button
+				float: none
+	div.MovieDetailsImage
+		line-height: 18px
+		span
+			display: block
+			margin-bottom: 3px
+			padding-right: 15px
+		span.MovieTitle
+			margin-bottom: 14px
+			font-size: 20px
+			line-height: 25px
+		.ProgramImageBig
+			float: left
+			width: 290px
+			text-align: left
+	#LongProgramDescription	
+		padding: 0
+	div.ProgramText
+		padding: 0px
+		width: 280px
+		span#LeftText
+			min-height: 380px
+			display: block
+			margin-bottom: 10px
+	div.WideText
+		width: 100%
+		span#LeftText
+			min-height: initial
+			margin-bottom: 20px
+	//movie-list
+	div.MovieWrapper
+		ul
+			li
+				font-size: 13px
+				line-height: 19px
+				padding-bottom: 2px
+				a:hover
+					color: #8bc53f
+				a
+					text-decoration: none
+					font-weight: bold
+	div.MovieDatabaseHeader
+		background-color: #828c95
+		font-size: 16px
+		font-weight: normal
+		line-height: 30px
+		padding-left: 14px
+		margin-bottom: 10px
+		padding: 0px
+		padding-left: 14px
+		a
+			color: white
+			text-decoration: none
+		a:hover
+			color: #8bc53f		
+	// share buttons

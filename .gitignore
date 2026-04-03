@@ -1,0 +1,4 @@
+
+# local logs
+hosts/spored.tv/error_log
+*.log

@@ -1,0 +1,36 @@
+#Contents #StationDays
+	$widthDay: 86px
+	$widthDayBorder: 1px
+	$heightDay: 60px
+	$paddingDayTop: 15px
+
+	height: 60px
+	margin: 0
+	padding: 0
+	a
+		float: left
+		position: relative
+		width: $widthDay - $widthDayBorder
+		height: $heightDay - $paddingDayTop
+		border-left: $widthDayBorder solid $colorDarkSilver
+		padding-top: $paddingDayTop
+		background-color: $colorLightSilver
+		color: white
+		text-decoration: none
+		font-size: 11px
+		text-align: center
+		strong
+			display: block
+			font-size: 14px
+			font-weight: bold
+			padding-bottom: 4px
+	a.StationDayFirst
+		border-left: none
+		width: $widthDay - 1px
+	#DaySelected
+		background-color: $colorDarkSilver
+	#DaySelectedImg
+		@include spritesImage ( 63px, 42px, 18px, 9px )
+		position: absolute
+		left: $widthDay / 2 - 18 / 2
+		bottom: -9px

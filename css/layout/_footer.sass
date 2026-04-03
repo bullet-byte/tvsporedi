@@ -1,0 +1,87 @@
+/*COOKIES*/
+.cookies
+    display: flex
+    justify-content: center
+    align-items: center
+    background-color: var(--white)
+    padding: 5px 15px
+    font-size: 13px
+    border-radius: 5px
+
+    button
+        border: none
+        background-color: var(--green)
+        color: var(--white)
+        font-weight: bold
+        padding: 8px 10px
+        border-radius: 5px
+        margin-left: 15px
+        white-space: nowrap
+
+.mobile-footer__links
+    background-color: var(--white)
+    padding: 8px 15px
+    font-size: 13px
+    border-radius: 5px
+    
+    @include breakpoint-up(lg)
+        display: none
+
+    ul
+        display: flex
+        justify-content: center
+        align-items: center
+        padding: 0
+        margin: 0
+
+        li
+            margin: 0 10px
+            list-style: none
+            position: relative
+
+            &::after
+                content: ''
+                position: absolute
+                right: -10px
+                top: 50%
+                transform: translateY(-50%)
+                width: 1px
+                height: 15px
+                background-color: var(--border)
+
+            &:last-child
+                &::after
+                    display: none
+
+            a
+                color: var(--black)
+                text-decoration: underline
+
+                &:hover
+                    text-decoration: none
+
+/*FOOTER*/
+.footer
+    display: flex
+    justify-content: space-between
+    align-items: center
+    background-color: var(--green)
+    border-radius: 5px 5px 0 0
+    margin-top: 20px
+    padding: 5px 15px
+    color: var(--white)
+    font-size: 13px
+
+    span
+        display: none
+
+        @include breakpoint-up(md)
+            display: inline-block
+
+    a
+        color: var(--white)
+        text-decoration: underline
+
+        &:hover
+            color: var(--white)
+            text-decoration: none

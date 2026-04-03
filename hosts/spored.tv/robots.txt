@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: http://www.spored.tv/sitemaps/sitemaps.xml

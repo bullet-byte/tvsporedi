@@ -1,0 +1,13 @@
+-> ProPlus -> PopTv, KanalA, Brio, Kino*, Oto*
+-> Hrt -> Htv1, Htv2, Htv3*, Htv4*
+-> SportTv -> SportTv1, SportTv2, SportTv3*
+-> RtvSlo -> RtvSlo1, RtvSlo2, RtvSlo3, TVKoper, TVMaribor
+-> Tv3 -> Tv3
+-> Sportklub -> SportKlub1, SportKlub2*, SportKlub3*, SportKlubHD*, SportKlubGolf*
+-> PlanetTv -> PlanetTv
+-> TvProfil -> NovaTv
+-> NatGeoFox -> Natgeo, NatGeoWild*, Fox, FoxLife, FoxCrime 
+-> Universal -> Universal
+-> Siol -> Not in use currently, but it woirks, only time & title, no description
+-> Amis -> Eurosport
+-> TvSporedi.si -> DiscoveryChannel, TravelChannel, AnimalPlanet, Tlc, Tv1000, Hbo, CartoonNetTnt

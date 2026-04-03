@@ -1,0 +1,575 @@
+@import core/reset.sass
+@import common.sass
+
+// common
+body, html
+	font-family: "Trebuchet MS", Helvetica, sans-serif
+	font-size: 12px
+	color: $colorLightSilver
+	background-color: #E9EAEB
+	background-image: url(/sys/bg.gif)
+	background-repeat: no-repeat
+	background-attachment: fixed
+	background-position: 78% center
+
+a
+	color: $colorDarkSilver
+
+.clear
+	clear: both
+// end common
+
+// header
+#HeaderContainer
+	background-color: white
+	position: fixed
+	top: 0
+	left: 0
+	right: 0
+	z-index: 20
+	border-bottom: 1px solid #E9EAEB
+	box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.2)
+
+body.noMobileFixed #HeaderContainer
+	position: absolute
+
+#Header
+	width: $widthMax
+	margin: 0 auto
+	padding: 10px 0
+	top: 10px
+	form
+		$paddingSide: 22px
+
+		@include spritesImage ( 0, 10px, 412px - 2 * $paddingSide, 31px )
+
+		float: right
+		display: inline
+
+		margin-top: 28px
+		margin-right: 185px
+		padding-left: $paddingSide
+		padding-right: $paddingSide
+		label
+			float: left
+			margin-left: 5px
+			margin-top: 9px
+			color: $colorDarkSilver
+
+#mobile-menu
+	display: none
+
+#mobile-search
+	display: none
+	
+#RightBanner
+	position: fixed
+	width: 160px
+	height: 600px
+	z-index: 30
+	top: 38px
+	left: 50%
+	margin-left: 335px
+body.noMobileFixed #RightBanner
+	position: absolute
+
+#TopBanner, #MiddleBanner
+	display: none
+	
+#txtSearch
+	$width: 293px
+	$height: 23px
+	$borderWidth: 1px
+	$paddingTop: 1px
+	$paddingLeft: 4px
+	margin: 0
+	padding: 0
+	float: left
+	width: $width - $paddingLeft
+	height:  $height - 2 * $borderWidth - $paddingTop
+	border: $borderWidth solid $colorLightSilver
+	padding-top: $paddingTop
+	padding-left: $paddingLeft
+	margin-top: 4px
+	font-size: 14px
+
+.SearchDefaultState
+	color: $colorLightSilver
+
+#cbOnlyShowToday
+	margin: 0
+	padding: 0
+	float: left
+	margin-left: 12px
+	margin-top: 9px
+
+#btnSearch
+	@include spritesImage ( 0, 42px, 55px, 19px )
+	border: none
+	border-width: 0
+	padding: 0
+	float: left
+	cursor: pointer
+	margin-left: 18px
+	margin-top: 6px
+// end header
+
+// main
+#Main
+	@include centerElement
+	width: $widthMax
+	margin-top: $heightHeader + 30
+//	position: relative
+//	z-index: 10
+// end main
+
+// content
+#Contents
+	float: left
+	width: 601px
+	padding-right: 184px
+	margin-bottom: 15px
+	min-height: 990px
+	// list
+	div.ScheduleItem
+		margin: 0
+		padding: 0
+		border-top: 1px dashed $colorGrey
+		padding-top: 10px
+		padding-bottom: 11px
+		color: $colorDarkSilver
+		font-size: 13px
+		a
+			line-height: 16px
+		span
+			color: $colorLightGreen
+			font-weight: bold
+			font-size: 12px
+			padding-right: 3px
+		span.DateTimeCurrent
+			color: $colorRed
+		span.Intro, span.ExtraData
+			font-style: italic
+			font-weight: bold
+			line-height: 18px
+			color: $colorDarkSilver
+			display: block
+			margin-bottom: 5px
+		span.ExtraData
+			font-weight: normal
+			margin-top: 5px
+			margin-bottom: 0px
+	.ProgramDescription
+		display: none
+		padding: 0
+		margin: 0
+		padding-top: 10px
+		line-height: 18px
+		padding-right: 5px
+		font-size: 12px
+		clear: both
+		overflow: auto
+	.ProgramText
+		width: 340px
+		float: left
+		padding: 0
+		margin: 0		
+		margin-right: 20px
+	.WideText
+		width: 100%
+		padding: 0
+		margin: 0
+	.ProgramImage
+		padding-top: 5px
+		padding: 0
+		text-align: right
+		width: 180px
+		float: left
+		img
+			max-height: 250px
+			max-width: 180px
+	.ProgramImageBig
+		width: 280px
+		padding: 0
+		float: left
+		text-align: right
+		img
+			max-height: 400px
+			max-width: 280px
+			padding-top: 10px			
+	div.Spacer
+		display: block
+		height: 5px
+		padding: 0px
+		width: 100%
+		margin: 0px
+	div.ExpandableLink
+		cursor: pointer
+		padding-top: 7px
+		padding-bottom: 3px
+		border-bottom: 1px dashed $colorGrey
+		width: 80px
+	div.ExpandableLinks
+		display: none		
+	// end list
+	// Share buttons
+	.facebook-share-button, .twitter-share-button
+		padding: 0px
+		float: left
+		width: 110px
+		height: 20px		
+		border: none
+		overflow: hidden
+	.twitter-share-button		
+		width: 60px
+	div.OnAirHeader
+		height: 30px
+		padding: 0px
+		display: block
+		width: 100%
+		span.OnAir
+			margin-right: 10px
+			display: block
+			font-weight: bold
+			font-size: 16px
+			margin-bottom: 10px
+			float: left
+		span.SocialShare
+			display: block
+			float: right		
+	div.DetailsPage, div.MovieDetailsDesc
+		color: $colorDarkSilver
+		line-height: 18px
+		overflow: auto
+		li
+			margin-top: 5px
+			font-size: 13px
+			line-height: 20px
+		span.Intro
+			font-style: italic
+			font-weight: bold
+			line-height: 18px
+			display: block
+			margin-bottom: 5px
+// end content
+
+div#placeholder300
+	height: 1px
+	padding: 0px !important
+	background: transparent !important
+
+// menu
+$widthMenu: 205px
+#Menu
+	float: left
+	position: relative
+	width : $widthMenu
+	//height: 700px
+	height: 865px
+	ul
+		padding-bottom: 1px
+		width: 186px
+		li ul li
+			border-top: 1px dashed $colorGrey
+			overflow: hidden
+			
+			img
+				vertical-align: middle
+				margin-right: 6px
+				margin-left: 6px
+				margin-top: -2px
+	a:hover
+		color: #8bc53f
+	h2
+		background-color: white
+		color: $colorDarkSilver
+		font-size: 14px
+		font-weight: normal
+		padding-left: 9px
+		padding-top: 5px
+		padding-bottom: 5px
+		a
+			text-decoration: none
+	li.MenuItemFirst
+		border-top: none
+		padding-top: 2px
+	img.StationLogoSmall
+		float: left
+		height: 19px
+		margin-top: -5px
+		margin-right: 16px
+
+#MenuItemSelectedImg
+	@include spritesImage ( 56px, 42px, 6px, 10px )
+	float: right
+	margin: 0
+
+.MenuLink
+	display: block
+	font-size: 11px
+	font-weight: bold
+	color: $colorDarkSilver
+	text-decoration: none
+	padding-top: 9px
+	padding-bottom: 6px
+	padding-left: 6px
+	
+#MenuItemSelected .MenuLink
+	color: $colorRed
+
+#SetStationOrderLinksContainer
+	text-align: center
+	padding-top: 10px
+	width: 186px
+	height: 20px
+	#SetStationOrderLinkImg
+		@include spritesImage ( 20px, 0, 12px, 7px )
+		display: inline-block
+		
+body.noMobileFixed #SetStationOrderLinksContainer
+	display: none
+		
+#mobileStationPicker
+	display: none
+		
+#SetStationOrderContainer
+	$padding: 2px
+	display: none
+	width: $widthMenu - 2 * $padding - 22
+	overflow: auto
+	padding: $padding
+	padding-right: 0px
+	padding-bottom: 0px
+
+#StationsOrderInstructions
+	background-color: white
+	border-top: 1px solid $colorGrey
+	border-bottom: 1px solid $colorGrey
+	color: $colorLightSilver
+	font-size: 12px
+	font-weight: bold
+	padding-top: 3px
+	padding-bottom: 2px
+	padding-left: 3px
+	.icon-move
+		color: $colorLightGreen
+		font-size: 110%
+
+#StationOrderLoading
+	padding-top: 10px
+	margin-left: auto
+	margin-right: auto
+
+#SortableList
+	list-style-type: none
+	margin-left: 0px
+	padding-left: 0px
+
+#SortableList li
+	overflow: hidden
+	margin-left: 0
+	padding-left: 0
+	padding-top: 3px
+	padding-bottom: 2px
+	cursor: pointer
+	background: white
+	border-bottom: 1px dashed $colorGrey
+	input
+		margin-right: 5px
+		float: left
+	span
+		margin-right: 10px
+	label
+		float: left
+		margin-top: 3px
+		cursor: pointer
+	.icon-move
+		float: right
+		display: block
+		width: 20px
+		height: 20px
+		text-align: center
+		font-size: 16px
+		margin-right: 5px
+		color: $colorLightGreen
+		cursor: move
+	.stationSelect
+		height: 24px
+		width: 130px
+		float: left
+#SortableList li.sortable-placeholder
+	background: #FBFBF1
+	border: 1px solid #fcefa1
+	display: block
+	width: 179px
+	height: 24px	
+#SaveOrderButtons
+	clear: both
+	width: 179px
+	margin: 5px auto 15px auto
+	text-align: center
+	input
+		margin-bottom: 10px
+// end menu
+
+// footer
+#Footer
+	$height: 43px
+	$paddingTop: 12px
+	$paddingSide: 15px
+	@include centerElement
+	clear: both
+	height: $height - $paddingTop
+	width: $widthMax - $paddingSide * 2
+	padding-top: $paddingTop
+	padding-left: $paddingSide
+	padding-right: $paddingSide
+	background-color: $colorDarkGreen
+	color: white
+	border-top-left-radius: 5px
+	border-top-right-radius: 5px
+	a
+		color: white
+		font-weight: bold
+		border-bottom: 1px solid white
+		padding-bottom: 1px
+		text-decoration: none		
+	span
+		float: right
+		overflow: hidden
+		a
+			float: left
+			margin-top: 3px
+			border-bottom: 1px solid white
+			padding-bottom: 1px
+			text-decoration: none
+		em
+			float: left
+			margin-left: 6px
+			margin-right: 6px
+			margin-top: 3px
+			font-style: normal
+		#FooterFacebookLink
+			@include spritesImage ( 105px, 42px, 20px, 20px)
+			display: inline-block
+			margin-left: 7px
+			margin-top: 0
+			border: 0
+			padding: 0
+		#FooterTwitterLink
+			@include spritesImage ( 127px, 42px, 20px, 20px)
+			display: inline-block
+			margin-left: 7px
+			margin-top: 0
+			border: 0
+			padding: 0
+	div
+		display: inline-block
+		margin-top: 3px
+		
+// end footer
+
+.Expand
+	@include spritesImage ( 10px, 0px, 9px, 9px )
+	display: inline-block
+
+.Collapse
+	@include spritesImage ( 0px, 0px, 9px, 9px )
+	display: inline-block
+	
+#cookie_consent
+	padding: 5px
+	padding-left: 10px
+	background-color: white
+	color: #828c95
+	font-size: 12px
+	line-height: 1.5
+	text-align: center
+	margin-top: 5px	
+
+#buttonCookie
+	font-size: 10px
+	background-color: #8fba3f
+	border: 1px solid #ffffff
+	cursor: pointer
+	font-weight: bold
+	padding: 3px
+	padding-top: 4px
+	color: #ffffff
+	transition: 0.2s all ease
+	margin-left: 10px
+	
+// all channels & movies
+#SeeAllChannels
+	width: 186px
+	height: 26px
+	display: inline-block
+
+#SeeAllChannelsMobile
+	text-align: center
+	padding-top: 4px
+	padding-bottom: 8px
+	font-size: 14px
+	display: none
+	clear: both
+	float: none
+	
+#AllChannelsList
+	display: block
+	padding-bottom: 10px
+	a
+		font-size: 13px
+		line-height: 19px
+		text-decoration: none
+	a:hover
+		color: #8bc53f	
+#SeeAllMovies
+	text-align: center
+	padding-bottom: 6px	
+	
+/* movies list */
+li.LetterBreaker
+	background: $colorLightGreen
+	color: white
+	padding: 5px 10px 5px 10px
+	margin-top: 5px
+	margin-bottom: 10px
+
+/* highlight things */
+.spinner
+	width: 14px
+	height: 14px
+	position: relative
+	top: -31px
+	left: 177px
+	background-color: $colorDarkGreen
+	border-radius: 100%
+	-webkit-animation: sk-scaleout 2.0s infinite ease-in-out
+	animation: sk-scaleout 2.0s infinite ease-in-out
+	z-index: 10
+	
+@-webkit-keyframes sk-scaleout
+	0%
+		-webkit-transform: scale(0)
+	100%
+		-webkit-transform: scale(2.0)
+		opacity: 0.4
+
+@keyframes sk-scaleout
+	0%
+		-webkit-transform: scale(0)
+		transform: scale(0)
+	100%
+		-webkit-transform: scale(2.0)
+		transform: scale(2.0)
+		opacity: 0.4
+
+/* seo text */
+#ChannelIntro
+	padding: 5px
+	line-height: 16px
+	a
+		text-decoration: none
+		
+#SomeTestCss
+	padding: 5px

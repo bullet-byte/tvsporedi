@@ -1,0 +1,853 @@
+/*CONTENT*/
+.shadow
+    &::after
+        content: ''
+        position: fixed
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        background-color: rgba(0,0,0,0.5)
+        z-index: 1
+
+.content
+    display: flex
+    flex: 1
+
+    @include breakpoint-up(lg)
+        margin-left: 20px
+
+
+    &__main
+        display: flex
+
+        @include breakpoint-up(lg)
+            max-width: calc(100% - 165px)
+    
+    &__right
+        width: 100%
+
+    &__header
+        display: flex
+        width: 100%
+        justify-content: space-between
+        align-items: center
+        background-color: var(--grey)
+        color: var(--white)
+        padding: 6px 10px
+        font-size: 14px
+        margin-bottom: 5px
+
+        h1
+            font-size: 16px
+            font-weight: bold
+            margin: 0
+
+            span
+                font-weight: normal
+                font-size: 13px
+
+.program
+    margin-bottom: 20px
+
+    &__box
+        position: relative
+        background-color: var(--white)
+        margin-bottom: 5px
+        padding: 8px 10px 8px 60px
+
+        &--header
+            .title
+                display: flex
+                align-items: center
+                border-bottom: 1px dashed var(--border)
+                padding: 0 0 10px 0
+
+                h3
+                    font-size: 15px
+                    font-weight: bold
+                    margin: 0
+                    padding: 0
+                    color: var(--grey)
+
+                    a
+                        color: var(--grey)
+                        text-decoration: underline
+
+                        &:hover
+                            color: var(--green)
+                            text-decoration: none
+
+                .more
+                    color: var(--green)
+                    font-size: 13px
+                    text-decoration: underline
+                    margin-left: 20px
+                    position: relative
+
+                    &:hover
+                        text-decoration: none
+
+                    &::before
+                        content: ''
+                        position: absolute
+                        top: 8px
+                        left: -10px
+                        width: 1px
+                        height: 12px
+                        border-left: 1px solid var(--border)
+                        transform: translateY(-50%)
+
+        &--subtitle
+            display: flex
+            flex-direction: column
+            background-color: var(--white)
+            padding: 10px 10px 10px 65px
+            position: relative
+
+            .program__link
+                position: absolute
+                top: 10px
+                left: 10px
+                width: 45px
+                height: 45px
+
+            h1
+                font-size: 18px
+                font-weight: bold
+                margin: 0 0 5px
+                padding: 0
+                color: var(--grey)
+
+            p
+                font-size: 14px
+                line-height: 18px
+                margin: 0
+                padding: 0
+                color: var(--grey)
+
+        &--items
+            ul
+                padding: 0
+                margin: 0
+
+                li
+                    display: flex
+                    list-style: none
+                    padding: 8px 0
+                    border-bottom: 1px dashed var(--border)
+                    font-size: 13px
+                    line-height: 20px
+                    flex-wrap: wrap
+
+                    ul
+                        li
+                            display: block
+                            padding: 0
+                            margin: 0 0 15px
+                            list-style: none
+                            border: none
+
+                    &:last-child
+                        border-bottom: none
+
+                    .time
+                        color: var(--green)
+                        margin-right: 10px
+                        font-weight: bold
+
+                        &.current
+                            color: var(--red)
+
+                    .more__info
+                        padding: 0
+                        font-size: 12px
+                        width: 12px
+                        min-width: 12px
+                        height: 12px
+                        margin-left: 8px
+                        position: relative
+                        top: 4px
+                        cursor: pointer
+                        text-indent: -9999px
+                        background: url(/plus.svg) no-repeat center
+                        background-size: 11px
+
+                        &.active
+                            background-image: url(/minus.svg)
+
+                    a
+                        color: var(--black)
+                        text-decoration: underline
+
+                        &:hover
+                            color: var(--green)
+                            text-decoration: none
+
+        &--title
+            display: flex
+
+    &__wide
+        background-color: var(--white)
+        padding: 8px 10px
+
+    &__link
+        position: absolute
+        top: 5px
+        left: 10px
+        width: 35px
+        height: 30px
+        text-indent: -9999px
+        background-position: center
+        background-repeat: no-repeat
+        background-size: contain
+
+        &.icon-pop-tv
+            background-image: url(/programs/pop.svg)
+
+        &.icon-kanal-a
+            background-image: url(/programs/kanal-a.svg)
+
+        &.icon-tv-slo-1
+            background-image: url(/programs/slo-1.svg)
+
+        &.icon-tv-slo-2
+            background-image: url(/programs/slo-2.svg)
+
+        &.icon-planet-tv
+            background-image: url(/programs/planet.svg)
+
+        &.icon-kino
+            background-image: url(/programs/kino.svg)
+        
+        &.icon-brio
+            background-image: url(/programs/brio.svg)
+
+        &.icon-tv3-medias
+            background-image: url(/programs/tv3.svg)
+
+        &.icon-discovery-channel
+            background-image: url(/programs/discovery.svg)
+
+        &.icon-national-geographic
+            background-image: url(/programs/national-geographic-channel.svg)
+
+        &.icon-travel-channel
+            background-image: url(/programs/travel.svg)
+
+        &.icon-animal-planet
+            background-image: url(/programs/animal-planet.svg)
+
+        &.icon-star
+            background-image: url(/programs/star.svg)
+
+        &.icon-star-life
+            background-image: url(/programs/star-life.svg)
+
+        &.icon-star-crime
+            background-image: url(/programs/star-crime.svg)
+
+        &.icon-cinestar
+            background-image: url(/programs/cinestar.svg)
+
+        &.icon-tlc
+            background-image: url(/programs/tlc.svg)
+
+        &.icon-tv1000
+            background-image: url(/programs/tv1000.svg)
+
+        &.icon-diva
+            background-image: url(/programs/diva.svg)
+
+        &.icon-hbo
+            background-image: url(/programs/hbo.svg)
+
+        &.icon-24kitchen
+            background-image: url(/programs/24kitchen.svg)
+
+        &.icon-sport-klub-1
+            background-image: url(/programs/sk1.svg)
+
+        &.icon-sport-tv-1
+            background-image: url(/programs/sport1.svg)
+
+        &.icon-sport-tv-2
+            background-image: url(/programs/sport2.svg)
+
+        &.icon-sport-tv-3
+            background-image: url(/programs/sport3.svg)
+
+        &.icon-cartoon-network
+            background-image: url(/programs/cartoon-network.svg)
+
+        &.icon-cinemax
+            background-image: url(/programs/cinemax.svg)
+
+        &.icon-cinemax-2
+            background-image: url(/programs/cinemax2.svg)
+
+        &.icon-epic-drama
+            background-image: url(/programs/epic-drama.svg)
+
+        &.icon-eurosport
+            background-image: url(/programs/eurosport.svg)
+
+        &.icon-star-movies
+            background-image: url(/programs/star-movies.svg)
+
+        &.icon-hbo-2
+            background-image: url(/programs/hbo-2.svg)
+
+        &.icon-hbo-3
+            background-image: url(/programs/hbo-3.svg)
+
+        &.icon-htv-1
+            background-image: url(/programs/htv-1.svg)
+            background-size: 40px
+
+        &.icon-htv-2
+            background-image: url(/programs/htv-2.svg)
+            background-size: 40px
+
+        &.icon-htv-3
+            background-image: url(/programs/htv-3.svg)
+            background-size: 40px
+
+        &.icon-htv-4
+            background-image: url(/programs/htv-4.svg)
+            background-size: 40px
+
+        &.icon-national-geographic-wild
+            background-image: url(/programs/nat-geo-wild.svg)
+            background-size: 40px
+
+        &.icon-net-tv
+            background-image: url(/programs/net-tv.svg)
+
+        &.icon-nova-tv
+            background-image: url(/programs/nova-tv.svg)
+
+        &.icon-oto
+            background-image: url(/programs/oto.svg)
+
+        &.icon-sport-klub-2
+            background-image: url(/programs/sk2.svg)
+
+        &.icon-sport-klub-3
+            background-image: url(/programs/sk3.svg)
+
+        &.icon-tv-koper
+            background-image: url(/programs/tv-koper.svg)
+
+        &.icon-tv-maribor
+            background-image: url(/programs/tv-maribor.svg)
+
+        &.icon-tv-slo-3
+            background-image: url(/programs/slo-3.svg)
+
+        &.icon-viasat-explore
+            background-image: url(/programs/viasat-explore.svg)
+
+        &.icon-viasat-history
+            background-image: url(/programs/viasat-history.svg)
+
+        &.icon-viasat-nature
+            background-image: url(/programs/viasat-explore.svg)
+
+    &__text
+        display: flex
+        flex-basis: 100%
+        flex-wrap: wrap
+        max-height: 0
+        overflow: hidden
+        transition: max-height 0.3s ease-out
+
+        &.open
+            max-height: 1000px
+            transition: max-height 0.3s ease-in
+
+        @include breakpoint-up(sm)
+            flex-wrap: nowrap
+
+        &--section
+            display: flex
+            padding: 10px 0
+            flex-wrap: wrap
+
+            @include breakpoint-up(sm)
+                flex-wrap: nowrap
+
+        h4
+            font-weight: normal
+            font-size: 13px
+            line-height: 20px
+            margin: 0 0 15px
+
+        p
+            font-size: 13px
+            line-height: 20px
+            margin: 0 0 15px
+            color: var(--black)
+
+        .back
+            font-size: 13px
+            border-bottom: 1px dashed var(--grey)
+
+            &:hover
+                color: var(--green)
+                border-color: var(--green)
+
+        .img
+            margin-top: 20px
+
+            @include breakpoint-up(sm)
+                margin: 0 0 0 30px
+                flex: 0 0 170px
+
+            &.--big
+                flex: 0 0 250px
+                margin-top: 20px
+
+                @include breakpoint-up(sm)
+                    margin-top: 0
+
+            img
+                width: 100%
+                border-radius: 5px
+
+        &--content
+            ul
+                padding: 0
+                margin: 0 0 10px
+
+                li
+                    margin-bottom: 5px
+                    list-style: none
+
+            p
+                a
+                    text-decoration: underline
+
+                    &:hover
+                        text-decoration: none
+    
+    .movie-description
+        display: grid
+        
+        @include breakpoint-up(sm)
+            grid-template-columns: repeat(2, 1fr)
+            grid-gap: 30px
+
+        .program__text--content
+            p
+                font-size: 13px
+                line-height: 20px
+                margin: 0 0 15px
+
+            img
+                margin: 15px 0
+                width: 100%
+                border-radius: 5px
+    
+        .program__text--description
+            h2
+                font-size: 13px
+                font-weight: bold
+                margin: 0 0 5px
+                color: var(--green)
+
+            .intro
+                font-style: italic
+                font-weight: bold
+                line-height: 18px
+                margin: 0 0 15px
+
+            p
+                font-size: 13px
+                line-height: 20px
+                margin: 0 0 15px
+
+        &.single-movie-description
+            margin: 15px 0
+
+            .program__text--content
+                display: flex
+                flex-direction: column
+
+            ul
+                flex: 1
+
+                li
+                    font-size: 13px
+                    line-height: 18px
+                    margin-bottom: 15px
+
+                    a
+                        color: var(--black)
+                        text-decoration: underline
+
+                        &:hover
+                            color: var(--green)
+                            text-decoration: none
+
+            .back
+                font-size: 13px
+                color: var(--black)
+                text-decoration: underline
+
+                &:hover
+                    color: var(--green)
+                    text-decoration: none
+
+.movies
+    margin: 20px 0 20px
+    background-color: var(--white)
+
+    @include breakpoint-up(md)
+        margin-top: 0
+
+    &__headlink
+        display: flex
+        width: 100%
+        justify-content: space-between
+        align-items: center
+        background-color: var(--grey)
+        color: var(--white)
+        padding: 5px 10px
+        font-size: 16px
+        font-weight: bold
+        margin-bottom: 5px
+
+        &:hover
+            color: var(--white)
+            background-color: var(--black)
+
+        img
+            width: 20px
+
+    h2
+        width: 100%
+        align-items: center
+        background-color: var(--grey)
+        color: var(--white)
+        padding: 5px 10px
+        font-size: 16px
+        font-weight: bold
+        margin: 0
+
+    &__items
+        padding: 20px 10px 15px
+        display: grid
+        grid-template-columns: repeat(2, 1fr)
+        grid-gap: 15px
+
+    .movie
+        display: flex
+        flex-direction: column
+
+        h3
+            font-size: 16px
+            display: block
+            margin: 0 0 5px
+
+        h3,
+        .when
+            font-weight: bold
+            padding: 0
+            color: var(--black)
+
+            a
+                color: var(--black)
+                text-decoration: underline
+
+                &:hover
+                    color: var(--green)
+                    text-decoration: none
+
+        .when
+            margin-bottom: 10px
+            font-size: 14px
+
+        p
+            font-size: 13px
+            line-height: 20px
+            margin: 0 0 15px
+            padding: 0
+            color: var(--grey)
+
+            a
+                color: var(--black)
+                text-decoration: underline
+
+                &:hover
+                    color: var(--green)
+                    text-decoration: none
+
+        &__img
+            flex: 1
+
+            img
+                width: 100%
+                height: 100%
+                border-radius: 5px
+
+.movie__list
+    margin: 0
+    padding: 0
+
+    li
+        list-style: none
+        font-size: 13px
+        color: var(--grey)
+        padding: 3px 0
+
+        a
+            display: inline-block
+            font-weight: bold
+
+    h2
+        font-size: 16px
+        font-weight: bold
+        background-color: var(--green)
+        color: var(--white)
+        padding: 5px 10px
+        margin: 0 0 5px
+
+    &--nav
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        font-size: 16px
+        font-weight: bold
+        padding: 0
+        margin: 0 -5px 5px 0
+
+        li
+            list-style: none
+            width: 30px
+            background-color: var(--grey)
+            text-align: center
+            margin: 0 5px 5px 0
+
+            &:hover
+                background-color: var(--black)
+
+            &:last-child
+                border-right: none
+
+            a
+                display: inline-block
+                padding: 5px 0
+                width: 100%
+                color: var(--white)
+        
+.summary
+    font-size: 13px
+    line-height: 20px
+    color: var(--grey)
+    margin-bottom: 20px
+
+    a
+        color: var(--black)
+        font-weight: bold
+        text-decoration: none
+
+        &:hover
+            color: var(--green)
+            text-decoration: underline
+
+.daily__nav
+    position: relative
+    z-index: 1
+    margin: 15px 0
+
+    @include breakpoint-up(md)
+        margin: 0 0 5px
+
+    ul
+        display: none
+
+        @include breakpoint-up(md)
+            display: grid
+            background-color: var(--grey)
+            padding: 0
+            margin: 0
+            display: grid
+            grid-template-columns: repeat(7, 1fr)
+
+        li
+            list-style: none
+
+            a
+                display: block
+                color: var(--white)
+                text-align: center
+                font-size: 13px
+                padding: 15px 0
+                border-right: 1px solid var(--black)
+
+                strong
+                    display: block
+                    margin-bottom: 3px
+
+                span
+                    font-size: 12px
+
+                &:hover
+                    background: var(--black)
+
+            &:last-child
+                a
+                    border-right: none
+
+            &#DaySelected
+                a
+                    background-color: var(--black)
+                    position: relative
+
+                    &::after
+                        content: ''
+                        position: absolute
+                        bottom: -10px
+                        left: 50%
+                        transform: translateX(-50%)
+                        width: 0px
+                        height: 0px
+                        border-left: 10px solid transparent
+                        border-right: 10px solid transparent
+                        border-top: 10px solid var(--black)
+
+    select
+        width: 100%
+        padding: 10px
+        background-color: var(--black)
+        color: var(--white)
+        border: 0
+        
+        @include breakpoint-up(md)
+            display: none
+
+#expandable-link
+    display: inline-block
+    color: var(--grey)
+    font-size: 13px
+    border-bottom: 1px dashed var(--grey)
+    margin: 5px 0
+    height: auto
+
+    &:hover
+        color: var(--green)
+        border-color: var(--green)
+
+.expandable
+    max-height: 0
+    overflow: hidden
+    transition: max-height .2s ease-out
+
+    ul 
+        li
+            color: var(--light-grey)
+
+            &:last-child
+                border-bottom: 1px dashed var(--light-grey)
+
+            ul
+                li
+                    &:last-child
+                        border-bottom: 0
+
+            .time,
+            a
+                color: var(--light-grey)
+
+    &.expanded
+        max-height: 1000px
+        transition: max-height .5s ease-in
+        
+.onair
+    &__head
+        display: flex
+        flex-direction: column
+        margin: 5px 0 10px
+
+        @include breakpoint-up(sm)
+            flex-direction: row
+            align-items: center
+            justify-content: space-between
+
+        &--left
+            flex: 0 0 60%
+            font-size: 16px
+            font-weight: bold
+
+            a
+                color: var(--black)
+                text-decoration: underline
+
+                &:hover
+                    color: var(--green)
+                    text-decoration: none
+
+        &--share
+            dispaly: flex
+            margin-top: 10px
+
+            @include breakpoint-up(sm)
+                margin-top: 0
+
+.facebook-share-button,
+.twitter-share-button
+    padding: 0px
+    float: left
+    height: 20px
+    border: none
+    overflow: hidden
+
+.facebook-share-button
+    width: 110px
+
+.twitter-share-button
+    width: 60px
+    margin-left: 10px
+
+.channel__list
+    margin: 0
+    padding: 0
+
+    li
+        list-style: none
+        font-size: 13px
+        color: var(--grey)
+        border-bottom: 1px dashed var(--border)
+
+        a
+            display: inline-block
+            color: var(--black)
+            text-decoration: none
+            padding: 5px 0 5px 45px
+
+            &:hover
+                color: var(--green)
+                text-decoration: underline
+
+.white__box
+    padding: 5px 10px
+    background-color: var(--white)
+    
+    p
+        font-size: 13px
+
+        a
+            font-weight: bold
+            color: var(--black)
+            text-decoration: underline
+
+            &:hover
+                color: var(--green)
+                text-decoration: none
+
+.links
+    grid-column: 1 / -1
+
+    @include breakpoint-down(md)
+        margin-top: 20px

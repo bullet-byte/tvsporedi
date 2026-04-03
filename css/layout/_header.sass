@@ -1,0 +1,178 @@
+/*HEADER*/
+.header
+    position: fixed
+    z-index: 999
+    top: 0
+    left: 0
+    width: 100%
+    background-color: var(--white)
+    border-bottom: 1px solid #E9EAEB
+    box-shadow: 0px 5px 5px 0px rgba(0,0,0,0.1)
+
+    @include breakpoint-up(lg)
+        padding: 12px 0
+
+    &__main
+        display: flex
+        flex: 1
+        justify-content: space-between
+        align-items: center
+        padding: 10px 0
+
+        @include breakpoint-up(lg)
+            max-width: calc(100% - 165px)
+
+    .container
+        position: relative
+        display: flex
+        justify-content: space-between
+        align-items: center
+
+.logo
+    width: 150px
+
+    @include breakpoint-up(md)
+        width: 180px
+
+    @include breakpoint-up(lg)
+        width: 242px
+
+.search
+    display: none
+    width: 310px
+    position: relative
+    background: linear-gradient(180deg, rgba(172,208,50,1) 0%, rgba(202,218,39,1) 100%)
+    padding: 9px 15px
+    border-radius: 5px
+    margin-left: 20px
+    z-index: 10
+
+    @include breakpoint-up(md)
+        display: flex
+
+    @include breakpoint-up(lg)
+        top: 5px
+        width: 450px
+
+    input
+        flex: 1
+        height: 30px
+        padding: 10px
+
+        @include breakpoint-up(lg)
+            height: 35px
+
+    button
+        width: 80px
+        margin-left: 10px
+        border-radius: 5px
+        border: none
+        background-color: var(--red)
+        color: var(--white)
+        font-weight: bold
+        letter-spacing: 1px
+        cursor: pointer
+    
+    &.active
+        @include breakpoint-down(md)
+            display: flex
+            position: absolute
+            top: 100%
+            left: 0
+            width: 100%
+            margin: 0
+            border-radius: 0
+
+    &__btn
+        width: 33px
+        height: 29px
+        background: linear-gradient(180deg, rgba(172,208,50,1) 0%, rgba(202,218,39,1) 100%)
+        border-radius: 5px
+        padding: 1px 4px
+
+        @include breakpoint-up(md)
+            display: none
+
+        img
+            width: 25px
+
+        &.active
+            background: var(--grey)
+            display: flex
+            justify-content: center
+            align-items: center
+
+            img
+                width: 19px
+
+.left__item
+    display: none
+    position: absolute
+    top: 16px
+    right: 0
+    width: 160px
+    height: 600px
+
+    @include breakpoint-up(lg)
+        display: block
+
+.center__item
+    display: block
+    text-align: center
+
+    &--tablet
+        display: none
+        margin-bottom: 20px
+
+        @include breakpoint-up(md)
+            display: block
+
+        @include breakpoint-up(lg)
+            display: none
+
+    &--mobile
+        margin: 15px 0 10px
+
+        @include breakpoint-up(md)
+            display: none
+
+a.nav__btn
+    display: block
+    font-size: 13px
+    font-weight: bold
+    color: var(--white)
+    text-decoration: none
+    background-color: var(--red)
+    background-image: url(/tv.svg)
+    background-repeat: no-repeat
+    background-position: center top 3px
+    background-size: 20px
+    padding: 7px 0
+    width: 33px
+    border-radius: 5px
+    margin-left: 15px
+    text-indent: -9999px
+
+    @media (min-width: 460px)
+        width: auto
+        text-indent: 0
+        padding: 7px 40px 7px 12px
+        background-position: right 10px top 3px
+
+    &.active
+        background-color: var(--grey)
+        background-image: url(/close.svg)
+        background-position: center top 5px
+
+        @media (min-width: 460px)
+            background-position: right 10px center
+
+    &:hover,
+    &:focus
+        color: var(--white)
+
+    @include breakpoint-up(md)
+        font-size: 15px
+
+    @include breakpoint-up(lg)
+        display: none

@@ -1,0 +1,393 @@
+/*SIDEBAR*/
+.sidebar
+    width: 100%
+    height: 100%
+    display: none
+
+    &.active
+        @include breakpoint-down(lg)
+            display: block
+            position: fixed
+            top: 57px
+            left: 0
+            z-index: 999
+            background-color: var(--light)
+            width: 100%
+
+        @include breakpoint-up(md)
+            top: 73px
+
+    @include breakpoint-up(lg)
+        display: block
+        width: 200px
+
+    h2
+        font-size: 15px
+        font-weight: bold
+        padding: 5px 10px
+        margin: 0
+        background-color: var(--white)
+
+    &__footer
+        text-align: center
+
+        a
+            display: block
+            font-size: 13px
+            text-decoration: underline
+
+            &:hover
+                text-decoration: none
+
+        .all
+            display: block
+            font-size: 14px
+            font-weight: bold
+            padding: 5px 10px
+            margin: 15px 0
+            background-color: var(--white)
+            text-decoration: none
+            position: relative
+
+            @include breakpoint-up(lg)
+                margin: 0 0 10px
+
+        .all-movies
+            border-bottom: 1px dashed var(--border)
+            padding: 10px
+
+            @include breakpoint-up(lg)
+                border: none
+                padding: 0
+
+.spinner
+    @include breakpoint-up(lg)
+        position: absolute
+        top: -7px
+        right: -7px
+        width: 14px
+        height: 14px
+        border-radius: 50%
+        background-color: #8FBA3F
+        animation: sk-scaleout 2s infinite ease-in-out
+
+@keyframes sk-scaleout
+    0%
+        transform: scale(0)
+
+    100%
+        transform: scale(2)
+        opacity: .4
+
+.menu__box
+    ul
+        padding: 0
+        margin: 0
+        display: grid
+        grid-template-columns: repeat(2, 1fr)
+
+        @include breakpoint-up(sm)
+            grid-template-columns: repeat(4, 1fr)
+
+        @include breakpoint-up(lg)
+            grid-template-columns: repeat(1, 1fr)
+
+        li
+            list-style: none
+            border-bottom: 1px dashed var(--border)
+            border-right: 1px dashed var(--border)
+
+            &:nth-child(2n)
+                border-right: none
+
+            @include breakpoint-up(sm)
+                &:nth-child(2n)
+                    border-right: 1px dashed var(--border)
+
+                &:nth-child(4n)
+                    border-right: none
+
+            @include breakpoint-up(lg)
+                border-right: none
+
+                &:nth-child(2n),
+                &:nth-child(4n)
+                    border-right: 0
+                
+
+                &:last-child
+                    border-bottom: none
+
+            a
+                color: var(--black)
+                padding: 6px 10px 6px 45px
+                font-size: 12px
+                font-weight: bold
+                display: flex
+                align-items: center
+                text-decoration: none
+
+                &:hover
+                    color: var(--green)
+
+            &#MenuItemSelected
+                a
+                    color: var(--red)
+                    background: url('/arrow-right.svg') no-repeat right center
+                    background-size: 22px
+
+.icon
+    position: relative
+
+    &::before
+        content: ''
+        position: absolute
+        top: 50%
+        left: 10px
+        width: 25px
+        height: 25px
+        transform: translateY(-50%)
+        background-repeat: no-repeat
+        background-repeat: no-repeat
+        background-position: center
+        background-size: 16px
+
+    &.icon-pop-tv
+        &::before
+            background-image: url(/programs/pop.svg)
+            background-size: 25px
+
+    &.icon-kanal-a
+        &::before
+            background-image: url(/programs/kanal-a.svg)
+            background-size: 20px
+
+    &.icon-tv-slo-1
+        &::before
+            background-image: url(/programs/slo-1.svg)
+
+    &.icon-tv-slo-2
+        &::before
+            background-image: url(/programs/slo-2.svg)
+
+    &.icon-planet-tv
+        &::before
+            background-image: url(/programs/planet.svg)
+
+    &.icon-kino
+        &::before
+            background-image: url(/programs/kino.svg)
+        
+    &.icon-brio
+        &::before
+            background-image: url(/programs/brio.svg)
+            background-size: 24px
+
+    &.icon-tv3-medias
+        &::before
+            background-image: url(/programs/tv3.svg)
+
+    &.icon-discovery-channel
+        &::before
+            background-image: url(/programs/discovery.svg)
+            background-size: 22px
+
+    &.icon-national-geographic
+        &::before
+            background-image: url(/programs/national-geographic-channel.svg)
+            background-size: 25px
+
+    &.icon-travel-channel
+        &::before
+            background-image: url(/programs/travel.svg)
+            background-size: 25px
+
+    &.icon-animal-planet
+        &::before
+            background-image: url(/programs/animal-planet.svg)
+            background-size: 23px
+
+    &.icon-star
+        &::before
+            background-image: url(/programs/star.svg)
+            background-size: 24px
+
+    &.icon-star-life
+        &::before
+            background-image: url(/programs/star-life.svg)
+            background-size: 24px
+
+    &.icon-star-crime
+        &::before
+            background-image: url(/programs/star-crime.svg)
+            background-size: 24px
+
+    &.icon-cinestar
+        &::before
+            background-image: url(/programs/cinestar.svg)
+            background-size: 16px
+
+    &.icon-tlc
+        &::before
+            background-image: url(/programs/tlc.svg)
+            background-size: 24px
+
+    &.icon-tv1000
+        &::before
+            background-image: url(/programs/tv1000.svg)
+            background-size: 16px
+            
+    &.icon-diva
+        &::before
+            background-image: url(/programs/diva.svg)
+            background-size: 24px
+
+    &.icon-hbo
+        &::before
+            background-image: url(/programs/hbo.svg)
+            background-size: 24px
+
+    &.icon-24kitchen
+        &::before
+            background-image: url(/programs/24kitchen.svg)
+            background-size: 16px
+
+    &.icon-sport-klub-1
+        &::before
+            background-image: url(/programs/sk1.svg)
+            background-size: 25px
+
+    &.icon-sport-tv-1
+        &::before
+            background-image: url(/programs/sport1.svg)
+            background-size: 25px
+
+    &.icon-sport-tv-2
+        &::before
+            background-image: url(/programs/sport2.svg)
+            background-size: 25px
+
+    &.icon-sport-tv-3
+        &::before
+            background-image: url(/programs/sport3.svg)
+            background-size: 25px
+
+    &.icon-cartoon-network
+        &::before
+            background-image: url(/programs/cartoon-network.svg)
+            background-size: 25px
+
+    &.icon-cinemax
+        &::before
+            background-image: url(/programs/cinemax.svg)
+            background-size: 25px
+
+    &.icon-cinemax-2
+        &::before
+            background-image: url(/programs/cinemax2.svg)
+            background-size: 25px
+
+    &.icon-epic-drama
+        &::before
+            background-image: url(/programs/epic-drama.svg)
+            background-size: 14px
+
+    &.icon-eurosport
+        &::before
+            background-image: url(/programs/eurosport.svg)
+            background-size: 30px
+
+    &.icon-star-movies
+        &::before
+            background-image: url(/programs/star-movies.svg)
+            background-size: 25px
+
+    &.icon-hbo-2
+        &::before
+            background-image: url(/programs/hbo-2.svg)
+            background-size: 25px
+
+    &.icon-hbo-3
+        &::before
+            background-image: url(/programs/hbo-3.svg)
+            background-size: 25px
+
+    &.icon-htv-1
+        &::before
+            background-image: url(/programs/htv-1.svg)
+            background-size: 25px
+
+    &.icon-htv-2
+        &::before
+            background-image: url(/programs/htv-2.svg)
+            background-size: 25px
+
+    &.icon-htv-3
+        &::before
+            background-image: url(/programs/htv-3.svg)
+            background-size: 25px
+
+    &.icon-htv-4
+        &::before
+            background-image: url(/programs/htv-4.svg)
+            background-size: 25px
+
+    &.icon-national-geographic-wild
+        &::before
+            background-image: url(/programs/nat-geo-wild.svg)
+            background-size: 25px
+
+    &.icon-net-tv
+        &::before
+            background-image: url(/programs/net-tv.svg)
+            background-size: 25px
+
+    &.icon-nova-tv
+        &::before
+            background-image: url(/programs/nova-tv.svg)
+            background-size: 20px
+
+    &.icon-oto
+        &::before
+            background-image: url(/programs/oto.svg)
+            background-size: 25px
+
+    &.icon-sport-klub-2
+        &::before
+            background-image: url(/programs/sk2.svg)
+            background-size: 25px
+
+    &.icon-sport-klub-3
+        &::before
+            background-image: url(/programs/sk3.svg)
+            background-size: 25px
+
+    &.icon-tv-koper
+        &::before
+            background-image: url(/programs/tv-koper.svg)
+            background-size: 16px
+
+    &.icon-tv-maribor
+        &::before
+            background-image: url(/programs/tv-maribor.svg)
+            background-size: 16px
+
+    &.icon-tv-slo-3
+        &::before
+            background-image: url(/programs/slo-3.svg)
+            background-size: 16px
+
+    &.icon-viasat-explore
+        &::before
+            background-image: url(/programs/viasat-explore.svg)
+            background-size: 14px
+
+    &.icon-viasat-history
+        &::before
+            background-image: url(/programs/viasat-history.svg)
+            background-size: 14px
+
+    &.icon-viasat-nature
+        &::before
+            background-image: url(/programs/viasat-explore.svg)
+            background-size: 14px

@@ -1,0 +1,19 @@
+SMALL (IF used in menu)
+best: 19x19
+height: 19px
+width: proportional
+
+BIG (used for facebook sharing)
+best: 300x200
+height: 200px
+width: proportional
+
+MED (used for header on mobile)
+best: 40x40
+height: 40px
+width: proportional
+
+NORMAL (used for header on desktop)
+best: 130x40
+height: 40px
+width: proportional; 138px max

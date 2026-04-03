@@ -1,0 +1,54 @@
+// standard colors
+$colorLightGreen: #8BC53F
+$colorDarkGreen: #8FBA3F
+$colorGrey: #ACACAC
+$colorDarkGrey: #A9A9A9
+$colorLightSilver: #828C95
+$colorDarkSilver: #56636E
+$colorRed: #EC4522
+
+$widthMax: 990px
+$heightHeader: 99px
+
+@mixin centerElement
+	margin-left: auto
+	margin-right: auto
+
+@mixin centerAbsoluteElement( $elementWidth )
+	margin: 0 auto
+	left: 50%
+	margin-left: -$elementWidth / 2
+
+@mixin spritesImage ( $positionX, $positionY, $width, $height )
+	background-image: url('/sys/sprites_v10.png')
+	background-position: unquote("-" + $positionX + " -" + $positionY)
+	width: $width
+	height: $height
+
+.SmallStationImage
+	float: left
+	margin-left: 4px
+	margin-right: 12px
+	margin-top: -5px
+
+.WhiteStationImage
+	float: left
+
+.BigStationImage
+	float: left
+	margin-right: 15px
+
+@mixin stationImage ( $positionX, $positionY, $type )
+	@if $type == 'small'
+		@extend .SmallStationImage
+		@include spritesImage ( $positionX, $positionY, 25px, 19px )
+	@else if $type == 'big'
+		@extend .BigStationImage
+		@include spritesImage ( $positionX, $positionY, 53px, 40px )
+	@else
+		@extend .WhiteStationImage
+		@include spritesImage ( $positionX, $positionY, 25px, 19px )
+
+@mixin debug( $color: red )
+	background-color: $color
+	opacity: 0.5
