@@ -23,78 +23,92 @@ class crawler_TimeTableTvSporediSi_Controller extends Cli_Controller
 	
 	public function SportKlub1Action ( $StationId ) // id = 15
 	{
-		$this->crawlTvSporediSi ( $StationId, 'SK+1');
+		$this->crawlTvSporediSi ( $StationId, 'SportKlub+1+HD');
 	}
 	
 	public function SportKlub2Action ( $StationId ) // id = 35
 	{
-		$this->crawlTvSporediSi ( $StationId, 'SK+2');
+		$this->crawlTvSporediSi ( $StationId, 'SportKlub+2+HD');
 	}
 
 	public function SportKlub3Action ( $StationId ) // id = 36
 	{
-		$this->crawlTvSporediSi ( $StationId, 'SK+3');
+		$this->crawlTvSporediSi ( $StationId, 'SportKlub+3+HD');
 	}
 	
 	public function DivaAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'DIVA');
+		$this->crawlTvSporediSi ( $StationId, 'DIVA+HD');
 	}
 	
 	public function DiscoveryChannelAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Discovery update and');
+		$this->crawlTvSporediSi ( $StationId, 'Discovery+HD');
 	}
 	
 	public function TravelChannelAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Travel');
+		$this->crawlTvSporediSi ( $StationId, 'Travel+HD');
 	}	
 
 	public function AnimalPlanetAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Animal+Planet');
+		$this->crawlTvSporediSi ( $StationId, 'Animal+Planet+HD');
 	}
 	
 	public function TlcAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'TLC+Balkan');
+		$this->crawlTvSporediSi ( $StationId, 'TLC+Balkan+HD');
 	}
 	
 	public function CartoonNetTntAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Cartoon');
+		$this->crawlTvSporediSi ( $StationId, 'Cartoon+HD');
 	}
 	
 	public function CinestarAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Cinestar');
+		$this->crawlTvSporediSi ( $StationId, 'Cinestar+1+HD');
 	}	
 	
 	public function NetTvAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Net+TV');
+		$this->crawlTvSporediSi ( $StationId, 'Net+TV+HD');
 	}		
 	
 	public function PlanetTvAction ( $StationId )
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Planet+TV');
+		$this->crawlTvSporediSi ( $StationId, 'Planet+TV+HD');
 	}
 	
 	public function Tv3Action ( $StationId ) // id = 28
 	{
-		$this->crawlTvSporediSi ( $StationId, 'TV3+Medias');
+		$this->crawlTvSporediSi ( $StationId, 'TV3+Medias+HD');
 	}
 	
 	public function EurosportAction ( $StationId ) // id = 22
 	{
-		$this->crawlTvSporediSi ( $StationId, 'Eurosport+1');
+		$this->crawlTvSporediSi ( $StationId, 'Eurosport+1HD');
+	}
+
+	public function CrawlSingleDebug ( $StationId, $ChannelId )
+	{
+		return $this->crawlTvSporediSi ( $StationId, $ChannelId, true );
 	}		
 	
 	/* TVSPOREDI.si CRAWLER  SETUP */
-	protected function crawlTvSporediSi ( $StationId, $ChannelId )
+	protected function crawlTvSporediSi ( $StationId, $ChannelId, $Debug = false )
 	{
 		$scheduleModel = new timetable_TimeTable_Model ( $this->db );
+
+		$debugData = Array (
+			'station_id' => $StationId,
+			'channel_id' => $ChannelId,
+			'total_items' => 0,
+			'total_inserted' => 0,
+			'days' => Array (),
+			'errors' => Array ()
+		);
 
 		$days = Array (
 			'a' => Date ( 'Y-m-d' ),
@@ -103,7 +117,17 @@ class crawler_TimeTableTvSporediSi_Controller extends Cli_Controller
 		);
 
 		foreach ( $days as $dayKey => $dayDate )
-		{	
+		{
+			$dayInfo = Array (
+				'day_key' => $dayKey,
+				'date' => $dayDate,
+				'url' => 'https://www.tvsporedi.si/spored.php?id=' . $ChannelId,
+				'status' => 'started',
+				'items_count' => 0,
+				'inserted_count' => 0,
+				'error' => ''
+			);
+
 			$dynXPath = '//div[@id="' . $dayKey . '"]//div[@class="schedule"]//div';
 			$dynData = Array (
 				'time' => Array (
@@ -130,11 +154,15 @@ class crawler_TimeTableTvSporediSi_Controller extends Cli_Controller
 				// $ChannelId;
 				$items = $dyn->find ( $dynXPath, $dynData );
 				$itemsCount = Count ( $items );
+				$dayInfo['items_count'] = $itemsCount;
 
 				if ( $itemsCount == 0 )
 				{
 					//$this->informFailure ( $StationId, 'no items', $dayDate );
-					return;
+					$dayInfo['status'] = 'empty';
+					if ( $Debug === true )
+						$debugData['days'][] = $dayInfo;
+					continue;
 				}
 				
 				// dump exsisting data for this day
@@ -143,6 +171,8 @@ class crawler_TimeTableTvSporediSi_Controller extends Cli_Controller
 				// update table with last update info
 				$scheduleModel->LastUpdateTimeTable ( $StationId );				
 				
+				$insertedCount = 0;
+
 				foreach ( $items as $key => $item )
 				{
 					$time = $title = $descriptionPart1 = $descriptionPart2 = $descriptionPart3a = $descriptionPart3b = $durationsec = $descriptionPart5 = $descriptionPart6 = $descriptionPart7 = $imdbLink = '';
@@ -223,17 +253,38 @@ class crawler_TimeTableTvSporediSi_Controller extends Cli_Controller
 					
 					//make it all together
 					$this->SetTvItem ( $StationId, $currentDate, $time, $title, $descriptionPart1, $descriptionPart2, $descriptionPart3a, $descriptionPart3b, $durationsec, $descriptionPart5, $descriptionPart6, $descriptionPart7, $imdbLink, $isThisMovie = false, $PartialOnly = true );
+					$insertedCount++;
 					
 					usleep (100000); // 0.1 second			
+				}
+
+				$dayInfo['status'] = 'ok';
+				$dayInfo['inserted_count'] = $insertedCount;
+				if ( $Debug === true )
+				{
+					$debugData['days'][] = $dayInfo;
+					$debugData['total_items'] = $debugData['total_items'] + $itemsCount;
+					$debugData['total_inserted'] = $debugData['total_inserted'] + $insertedCount;
 				}
 			}
 			catch ( Exception $e )
 			{
+				if ( $Debug === true )
+				{
+					$dayInfo['status'] = 'error';
+					$dayInfo['error'] = $e->getMessage ();
+					$debugData['days'][] = $dayInfo;
+					$debugData['errors'][] = $dayDate . ' - ' . $e->getMessage ();
+					continue;
+				}
 
 				$this->informFailure ( $StationId, $e->getMessage (), $dayDate );
 				return;
 			}
 		}
+
+		if ( $Debug === true )
+			return $debugData;
 	}	
 	
 	protected function informFailure ( $StationId, $Msg, $Date )

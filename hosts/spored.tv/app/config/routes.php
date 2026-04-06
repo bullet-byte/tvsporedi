@@ -6,6 +6,7 @@ $config['Static'] = Array (
 	'save-stations-order-list' => Array ( 'controller' => 'Default', 'action' => 'SaveStationsOrderList' ),
 	'get-stations-order-list' => Array ( 'controller' => 'Default', 'action' => 'GetStationsOrderList' ),
 	'redirect-to-search-results' => Array ( 'controller' => 'Search', 'action' => 'RedirectToSearchResults' ),
+	'test' => Array ( 'controller' => 'Test' ),
 	'admin' => Array ( 'controller' => 'admin_Base' ),
 	'index.php' => Array ( 'controller' => 'Default' ),
 	'vsi-sporedi' => Array ( 'controller' => 'Default', 'action' => 'ListAllChannels' ),
